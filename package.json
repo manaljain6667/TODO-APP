@@ -1,0 +1,130 @@
+{
+  "name": "todo-tracker-desktop",
+  "version": "1.0.0",
+  "description": "A beautiful desktop todo tracker application built with Electron",
+  "main": "main.js",
+  "homepage": "https://github.com/todo-tracker/desktop",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/todo-tracker/desktop.git"
+  },
+  "bin": {
+    "todo-tracker": "./bin/todo-tracker.js"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win",
+    "build:linux": "electron-builder --linux",
+    "dist": "npm run build",
+    "pack": "electron-builder --dir",
+    "postinstall": "node scripts/post-install.js",
+    "install-desktop": "node scripts/install-desktop.js"
+  },
+  "keywords": [
+    "todo",
+    "tracker",
+    "desktop",
+    "electron",
+    "productivity",
+    "cli",
+    "task-manager"
+  ],
+  "author": "Todo Tracker Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=12.0.0"
+  },
+  "dependencies": {
+    "commander": "^9.4.1",
+    "chalk": "^4.1.2"
+  },
+  "devDependencies": {
+    "electron": "^13.6.9",
+    "electron-builder": "^22.14.13"
+  },
+  "build": {
+    "appId": "com.todotracker.desktop",
+    "productName": "Todo Tracker",
+    "directories": {
+      "output": "dist",
+      "resources": "resources"
+    },
+    "files": [
+      "**/*",
+      "!**/*.md",
+      "!dist",
+      "!scripts/install-desktop.js"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "resources/icon.icns",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["x64", "arm64"]
+        },
+        {
+          "target": "zip",
+          "arch": ["x64", "arm64"]
+        }
+      ]
+    },
+    "win": {
+      "icon": "resources/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64", "ia32"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64", "ia32"]
+        }
+      ]
+    },
+    "linux": {
+      "icon": "resources/icon.png",
+      "category": "Office",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": ["x64"]
+        },
+        {
+          "target": "deb",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "dmg": {
+      "title": "Todo Tracker",
+      "backgroundColor": "#667eea",
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 410,
+          "y": 150,
+          "type": "link",
+          "path": "/Applications"
+        },
+        {
+          "x": 130,
+          "y": 150,
+          "type": "file"
+        }
+      ]
+    }
+  }
+}
